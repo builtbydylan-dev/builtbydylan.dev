@@ -45,16 +45,16 @@ Three pinned sections (`BuildMoment` in `src/app/page.tsx`) build a laptop, a ph
 
 The form posts to a server action (`src/app/actions.ts`), which validates input, filters out bots (honeypot field plus a too-fast-to-be-human check) and emails you through Resend. Replying to the email replies straight to the person who filled it in.
 
-One-time setup:
+One-time setup (no domain needed):
 
-1. Create a free account at [resend.com](https://resend.com).
-2. **Domains → Add domain** → `builtbydylan.dev`, then add the DNS records it shows at your DNS provider (if your DNS is on Vercel: Vercel → Domains → builtbydylan.dev → DNS Records). Wait for it to verify.
-3. **API Keys → Create API key** (sending access is enough).
-4. In **Vercel → Project → Settings → Environment Variables**, add:
-   - `RESEND_API_KEY`: the key from step 3
-   - `CONTACT_TO_EMAIL`: the inbox where inquiries should go (builtbydylan.dev@gmail.com)
-   - `CONTACT_FROM_EMAIL` (optional): defaults to `Built by Dylan <inquiries@builtbydylan.dev>`
-5. Redeploy, then send yourself a test inquiry.
+1. Create a free account at [resend.com](https://resend.com) **using the inbox you want inquiries sent to** (builtbydylan.dev@gmail.com).
+2. **API Keys → Create API key** (sending access is enough) and copy it.
+3. In **Vercel → Project → Settings → Environment Variables**, add:
+   - `RESEND_API_KEY`: the key from step 2
+   - `CONTACT_TO_EMAIL`: builtbydylan.dev@gmail.com (must match the Resend account email while using the test sender)
+4. **Deployments → ⋯ → Redeploy** the latest deployment, then send yourself a test message from the site.
+
+The form sends from Resend's built-in test address (`onboarding@resend.dev`), which only delivers to your own Resend account email. That's all a contact form needs. If you later buy builtbydylan.dev, you can verify it in Resend (**Domains → Add domain**, then add the DNS records it shows) and set `CONTACT_FROM_EMAIL` to something like `Built by Dylan <inquiries@builtbydylan.dev>`.
 
 See `.env.example` for the full list. In production, if the key is missing, visitors see a friendly "please try again" message and the error is logged in Vercel's function logs.
 

@@ -6,15 +6,20 @@ import { NEEDS, TIMELINES, labelFor, type Inquiry } from "./inquiry";
  * Env vars (set in Vercel → Project → Settings → Environment Variables):
  *   RESEND_API_KEY      API key from the Resend dashboard
  *   CONTACT_TO_EMAIL    where inquiries should land
- *   CONTACT_FROM_EMAIL  sender on a domain verified in Resend
- *                       (default: "Built by Dylan <inquiries@builtbydylan.dev>")
+ *   CONTACT_FROM_EMAIL  optional sender. Defaults to Resend's built-in test sender,
+ *                       which works without owning a domain but only delivers to the
+ *                       email address your Resend account was created with. Once you
+ *                       own and verify a domain in Resend, set this to e.g.
+ *                       "Built by Dylan <inquiries@builtbydylan.dev>".
  *
  * Without RESEND_API_KEY in development, inquiries are logged to the terminal instead.
  */
+const DEFAULT_FROM = "Built by Dylan <onboarding@resend.dev>";
+
 export async function sendInquiryEmail(inquiry: Inquiry) {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
-  const from = process.env.CONTACT_FROM_EMAIL || "Built by Dylan <inquiries@builtbydylan.dev>";
+  const from = process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM;
 
   if (!apiKey || !to) {
     if (process.env.NODE_ENV !== "production") {

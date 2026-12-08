@@ -55,4 +55,15 @@ export const projects: Project[] = [
     url: "https://mavonbeauty.com",
     image: "/work/mavon-beauty.jpg",
   },
+  {
+    name: "Samudio Auto",
+    client: "Mobile mechanic · Knoxville, TN",
+    summary:
+      "A site for Jayden's mobile auto repair business: prices posted up front, one-tap call and text buttons, day-or-night roadside help and a built-in booking calendar, so it's easy to see the cost and get on the schedule.",
+    tags: ["Marketing site", "Online booking", "Local business"],
+    year: 2026,
+    url: "https://samudio-auto.vercel.app",
+    image: "/work/samudio-auto.jpg",
+    featured: true,
+  },
 ];

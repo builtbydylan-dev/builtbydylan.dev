@@ -17,7 +17,7 @@ export function About() {
           <div className="relative mx-auto aspect-square w-full max-w-[340px] overflow-hidden rounded-3xl border border-line shadow-[0_24px_60px_-28px_rgb(22_24_29_/_0.45)] lg:mx-0">
             <Image
               src={site.photo}
-              alt="Dylan Hovanec, smiling, in front of a wooden wall"
+              alt="Dylan Hovanec, smiling, outdoors in front of a pine tree"
               fill
               sizes="340px"
               className="object-cover"
